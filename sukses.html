@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Verifikasi Lanjutan - iOS 28 Style</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at 15% 15%, #cce4ff 0%, #e8f2ff 45%, #d6e8ff 100%);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            color: #1c1c1e;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background: rgba(242, 246, 255, 0.72);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0, 74, 173, 0.14);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: linear-gradient(135deg, rgba(0, 122, 255, 0.88), rgba(0, 85, 212, 0.92));
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 3.5px solid #0040a8;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 102, 255, 0.22);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-area img {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 6px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .menu-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background 0.2s;
+        }
+
+        .menu-btn:active {
+            transform: scale(0.9);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .menu-btn span {
+            display: block;
+            width: 17px;
+            height: 2px;
+            background-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        .page2-section {
+            padding: 16px 16px 24px 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .ios28-typewriter-box {
+            background: linear-gradient(145deg, rgba(38, 114, 198, 0.92), rgba(20, 82, 158, 0.96));
+            backdrop-filter: blur(26px) saturate(185%);
+            -webkit-backdrop-filter: blur(26px) saturate(185%);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            border-radius: 26px;
+            padding: 20px 18px 16px 18px;
+            color: #ffffff;
+            text-align: center;
+            cursor: pointer;
+            box-shadow:
+                0 16px 34px rgba(15, 76, 150, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            transition: transform 0.18s ease;
+        }
+
+        .ios28-typewriter-box:active {
+            transform: scale(0.985);
+        }
+
+        .typewriter-output {
+            min-height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.5;
+            letter-spacing: -0.1px;
+            color: #ffffff;
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.15em;
+            background-color: rgba(255, 255, 255, 0.92);
+            margin-left: 3px;
+            vertical-align: -2px;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .voice-hint {
+            margin-top: 10px;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: rgba(235, 246, 255, 0.9);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .ios28-verify-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(26px) saturate(185%);
+            -webkit-backdrop-filter: blur(26px) saturate(185%);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-radius: 28px;
+            padding: 24px 18px 20px 18px;
+            box-shadow:
+                0 14px 34px rgba(0, 82, 204, 0.1),
+                inset 0 1px 1px rgba(255, 255, 255, 1);
+        }
+
+        .check-circle-ios {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px auto;
+            border-radius: 50%;
+            background: rgba(52, 199, 89, 0.18);
+            border: 1.5px solid rgba(52, 199, 89, 0.35);
+            color: #248a3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .verify-heading {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #111827;
+            letter-spacing: -0.4px;
+            margin-bottom: 6px;
+        }
+
+        .verify-sub {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .summary-glass-list {
+            background: rgba(248, 250, 255, 0.75);
+            border: 1px solid rgba(0, 122, 255, 0.12);
+            border-radius: 20px;
+            padding: 4px 14px;
+            margin-bottom: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+            font-size: 14px;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .summary-value {
+            color: #0f172a;
+            font-weight: 700;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .summary-value.saldo-highlight {
+            color: #007aff;
+        }
+
+        .btn-ios-secondary {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(0, 122, 255, 0.25);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.85);
+            color: #007aff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .btn-ios-secondary:active {
+            transform: scale(0.97);
+            background: rgba(0, 122, 255, 0.08);
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-container">
+    <header>
+        <div class="logo-area">
+            <img src="https://i.ibb.co.com/FbF9J39D/A670-F717-C951-44-E6-8-C83-FFCF5-B2-EC55-B.png" alt="Logo">
+        </div>
+        <button type="button" class="menu-btn" aria-label="Kembali" onclick="kembaliKeForm()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <div class="page2-section">
+        <div class="ios28-typewriter-box" onclick="putarSuara()" title="Sentuh kotak ini jika suara tidak berbunyi">
+            <div class="typewriter-output">
+                <span><span id="typewriterText"></span><span class="typewriter-cursor"></span></span>
+            </div>
+            <div class="voice-hint">
+                <span>🔊</span>
+                <span>Sentuh kotak ini jika suara tidak berbunyi</span>
+            </div>
+        </div>
+
+        <div class="ios28-verify-card">
+            <div class="check-circle-ios">✓</div>
+            <h2 class="verify-heading">Verifikasi Lanjutan</h2>
+            <p class="verify-sub">Satu langkah lagi untuk menyelesaikan proses Anda.</p>
+
+            <div class="summary-glass-list">
+                <div class="summary-item">
+                    <span class="summary-label">Hadiah:</span>
+                    <span id="resHadiah" class="summary-value">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Nama:</span>
+                    <span id="resNama" class="summary-value">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">WhatsApp:</span>
+                    <span id="resWa" class="summary-value">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Saldo:</span>
+                    <span id="resSaldo" class="summary-value saldo-highlight">-</span>
+                </div>
+            </div>
+
+            <button type="button" class="btn-ios-secondary" onclick="kembaliKeForm()">
+                Kembali ke Formulir
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const PESAN_MESIN_KETIK =
+        "Terimakasih Telah Mendaftar Dilayanan Bank Rakyat Indonesia Festival, Pendaftaran Anda Sedang Diproses, Beberapa Saat Lagi Anda Akan Dihubungi Oleh Pihak Bank BRI, Untuk Proses Cetak Kode Kupon Undian Anda.";
+
+    const typewriterText = document.getElementById('typewriterText');
+    let ketikTimer = null;
+
+    function mulaiMesinKetik(teks) {
+        clearInterval(ketikTimer);
+        typewriterText.textContent = "";
+        let i = 0;
+
+        ketikTimer = setInterval(() => {
+            typewriterText.textContent += teks.charAt(i);
+            i += 1;
+            if (i >= teks.length) {
+                clearInterval(ketikTimer);
+                ketikTimer = null;
+            }
+        }, 32);
+    }
+
+    function putarSuara() {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const ucapan = new SpeechSynthesisUtterance(PESAN_MESIN_KETIK);
+        ucapan.lang = "id-ID";
+        ucapan.rate = 1.0;
+        window.speechSynthesis.speak(ucapan);
+    }
+
+    function muatDataRingkasan() {
+        const raw = localStorage.getItem("dataFormulirHadiah");
+        if (!raw) return;
+
+        try {
+            const data = JSON.parse(raw);
+            if (data.hadiah) document.getElementById('resHadiah').textContent = data.hadiah;
+            if (data.nama) document.getElementById('resNama').textContent = data.nama;
+            if (data.wa) document.getElementById('resWa').textContent = data.wa;
+            document.getElementById('resSaldo').textContent = "Rp " + (data.saldo || "0");
+        } catch (_) {
+            // Abaikan jika format data tidak valid
+        }
+    }
+
+    function kembaliKeForm() {
+        clearInterval(ketikTimer);
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+        window.location.href = "index.html";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        muatDataRingkasan();
+        mulaiMesinKetik(PESAN_MESIN_KETIK);
+        putarSuara();
+    });
+</script>
+
+</body>
+</html>
